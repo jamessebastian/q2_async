@@ -47,21 +47,20 @@
             console.log(response)
             let data = await response.json()
             console.log(data);
-            // let universities = data.universities
-            // console.log(universities);
+
 
             //display total no of universities
             document.getElementById("totaluniversities").textContent = data.length;
 
-            
+
             data.forEach((item, index) => {
                 universityTable.innerHTML += `
                     <tr>
                         <th scope="row">${index}</th>
                         <td>${item.name}</td>
                         <td>${item.country}</td>
-                        <td>${item.state_province}</td>
-                        <td><a class="btn btn-primary" href="${item.domains[0]}" role="button">View Website</a></td>
+                        <td>${item["state-province"]}</td>
+                        <td><a class="btn btn-primary" href="${item.web_pages[0]}" target="_blank" role="button">View Website</a></td>
                         <td>${item.web_pages[0]}</td>
                       
                     </tr>
