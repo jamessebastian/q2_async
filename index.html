@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Async-Await</title>
+    <!-- bootstrap cdn -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX" crossorigin="anonymous">
+</head>
+
+<body>
+
+    <div class="container">
+        <h1 class="text-center fw-bold">All UNIVERSITIES</h1>
+        <p>total number of universities <span id="totaluniversities"></span></p>
+        <section>
+            <table class="table border">
+                <thead>
+                    <tr>
+                        <th scope="col">#</th>
+                        <th scope="col">name</th>
+                        <th scope="col">country</th>
+                        <th scope="col">state-province</th>
+                        <th scope="col">domains</th>
+                        <th scope="col">webpage</th>
+
+                    </tr>
+                </thead>
+                <tbody id="universityTable">
+
+                </tbody>
+            </table>
+        </section>
+
+
+
+    </div>
+
+
+</body>
+<script>
+    const getUniversities = async () => {
+        try {
+            let response = await fetch("http://universities.hipolabs.com/search?country=india")
+            console.log(response)
+            let data = await response.json()
+            console.log(data);
+            // let universities = data.universities
+            // console.log(universities);
+
+            //display total no of universities
+            document.getElementById("totaluniversities").textContent = data.length;
+
+            
+            data.forEach((item, index) => {
+                universityTable.innerHTML += `
+                    <tr>
+                        <th scope="row">${index}</th>
+                        <td>${item.name}</td>
+                        <td>${item.country}</td>
+                        <td>${item.state_province}</td>
+                        <td><a class="btn btn-primary" href="${item.domains[0]}" role="button">View Website</a></td>
+                        <td>${item.web_pages[0]}</td>
+                      
+                    </tr>
+                `
+            })
+        }
+        catch (error) {
+            console.log(error)
+        }
+    }
+    getUniversities()
+
+</script>
+
+</html>
