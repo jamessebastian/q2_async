@@ -44,6 +44,7 @@ const getUniversitiesCountry = async () => {
     try {
         let country = document.getElementById("country").value;
         let response = await fetch(`http://universities.hipolabs.com/search?country=${country}`)
+        // alert(`http://universities.hipolabs.com/search?country=${country}`);
         console.log(response)
         let data = await response.json()
         console.log(data);
